@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>catalogo prodotti</title>
+</head>
+<body>
+
+<h1>catalogo prodotti</h1>
+
+<form method="get" action="/prodotti"> <!--metodo get, i dati vanno nell'url-->
+
+    <label>categoria:</label>
+
+    <select name="categoria"> <!--menu a tendina che manda a server categoria scelta-->
+
+        <option value="Tutte"
+            {% if categoria_scelta == "Tutte" %}
+                selected
+            {% end %}
+        >
+            Tutte
+        </option>
+
+        <option value="Tech"
+            {% if categoria_scelta == "Tech" %}
+                selected
+            {% end %}
+        >
+            Tech
+        </option>
+
+        <option value="Abbigliamento"
+            {% if categoria_scelta == "Abbigliamento" %}
+                selected
+            {% end %}
+        >
+            Abbigliamento
+        </option>
+
+        <option value="Casa"
+            {% if categoria_scelta == "Casa" %}
+                selected
+            {% end %}
+        >
+            Casa
+        </option>
+
+    </select>
+
+    <button type="submit">invia(applica filtro)</button>
+</form>
+
+<p>
+    <a href="/nuovo-prodotto">aggiungi nuovo prodotto</a>
+</p>
+
+<table> <!--tabella prodotti-->
+
+<tr>
+    <th>nome</th>
+    <th>prezzo</th>
+    <th>categoria</th>
+    <th>disponibile</th>
+    <th>azioni</th>
+</tr>
+
+{% for p in prodotti %}
+<tr>
+
+    <td>{{ p["name"] }}</td>
+    <td>{{ p["price"] }}</td>
+    <td>{{ p["category"] }}</td>
+
+    <td>
+        {% if p.get("available") %}
+            disponibile
+        {% else %}
+            non disponibile
+        {% end %}
+    </td>
+
+    <td>
+        <form method="post" action="/cambia-disponibilita/{{ p['_id'] }}">
+            <button type="submit">cambia stato</button>
+        </form>
+
+        <form method="post" action="/elimina-prodotto/{{ p['_id'] }}">
+            <button type="submit">elimina</button>
+        </form>
+    </td>
+
+</tr>
+{% end %}
+
+</table>
+
+</body>
+</html>

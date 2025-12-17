@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <meta charset="utf-8">
+   <title>nuovo prodotto</title>
+</head>
+<body>
+
+   <h1>nuovo prodotto</h1>
+
+   <!--form di inserimento-->
+   <form method="post" action="/nuovo-prodotto">
+
+       <p>
+           <label>nome</label><br> <!--campo testo obbligatorio-->
+           <input type="text" name="nome" required>
+       </p>
+
+       <p>
+           <label>prezzo</label><br>
+           <input type="number" step="0.01" name="prezzo" required>
+       </p>
+
+       <p>
+           <label>categoria</label><br> <!--menu a tendina-->
+
+           <select name="categoria" required>
+               <option value="Tech">Tech</option>
+               <option value="Abbigliamento">Abbigliamento</option>
+               <option value="Casa">Casa</option>
+           </select>
+       </p>
+
+       <p>
+           <label>disponibile</label>
+           <input type="checkbox" name="disponibile">
+       </p>
+
+       <button type="submit">invia(salva)</button>
+
+   </form>
+   <p>
+       <a href="/prodotti">torna al catalogo</a>
+   </p>
+
+</body>
+</html>
